@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: product-ranking-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: glue
+      MONGO_INITDB_ROOT_PASSWORD: glue
+      MONGO_INITDB_DATABASE: productranking
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+
+volumes:
+  mongodb_data:

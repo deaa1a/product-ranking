@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: product-ranking
+  data:
+    mongodb:
+      uri: mongodb://glue:glue@localhost:27017/productranking?authSource=admin
+
+server:
+  port: 8080
